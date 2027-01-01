@@ -649,10 +649,7 @@ enum PBMAX {
 
     private static func copyElementAttribute(_ element: AXUIElement, _ attribute: String) -> AXUIElement? {
         var value: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(element, attribute as CFString, &value) == .success else {
-            return nil
-        }
-        guard let value, CFGetTypeID(value) == AXUIElementGetTypeID() else {
+        guard AXUIElementCopyAttributeValue(element, attribute as CFString, &value) == .success, let value, CFGetTypeID(value) == AXUIElementGetTypeID() else {
             return nil
         }
         return (value as! AXUIElement)

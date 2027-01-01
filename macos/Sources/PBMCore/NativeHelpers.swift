@@ -71,8 +71,7 @@ enum PBMNative {
     }
 
     static func appleEventsAllowed(targetBundleIdentifier: String = "com.apple.systemevents") -> Bool {
-        guard !isRunningUnderTests else { return false }
-        guard var address = makeAppleEventTarget(bundleIdentifier: targetBundleIdentifier) else {
+        guard !isRunningUnderTests, var address = makeAppleEventTarget(bundleIdentifier: targetBundleIdentifier) else {
             return false
         }
         defer { AEDisposeDesc(&address) }
