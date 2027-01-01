@@ -12,7 +12,7 @@ env:
 jobs:
   test:
     name: Test
-    uses: ./.github/workflows/ci.yml
+    uses: $/.github/workflows/ci.yml
     permissions: {}
   release:
     name: Create Release
